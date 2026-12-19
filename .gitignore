@@ -1,0 +1,27 @@
+# build & publish outputs
+dist/
+*.tgz
+node_modules/
+
+# machine-local configs (skill / project config.json; config.example.json stays tracked)
+config.json
+
+# python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local-only planning and article workspaces (kept locally, never pushed)
+app/
+docs/
+article/
+spike/
+
+# plugin manager logs
+.plugin-manager/
+
+# OS / IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

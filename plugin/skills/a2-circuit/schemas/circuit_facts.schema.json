@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "embedded-agent.circuit_facts.v1",
+  "title": "a2-circuit hardware facts",
+  "description": "硬件事实报告：每个芯片引脚一条记录（含 NC），带角色、证据等级与冲突列表。",
+  "type": "object",
+  "properties": {
+    "schema": { "type": "string", "const": "embedded-agent.circuit_facts.v1" },
+    "generator": { "type": "string" },
+    "source_netlist": { "type": "string" },
+    "mcu": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "verified_pin_count": { "type": "integer", "minimum": 0 },
+    "nc_pin_count": { "type": "integer", "minimum": 0 },
+    "pin_count": { "type": "integer", "minimum": 0 },
+    "pins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "designator": { "type": "string" },
+          "pin": { "type": "string" },
+          "pin_name": { "type": "string" },
+          "pin_type": { "type": "string" },
+          "net": { "type": ["string", "null"] },
+          "role": { "type": "string" },
+          "status": { "type": "string", "enum": ["verified", "derived", "guessed"] },
+          "derivation": { "type": "array", "items": { "type": "string" } },
+          "refutable_by": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "required": ["designator", "pin", "pin_name", "pin_type", "net", "role", "status", "derivation", "refutable_by", "note"],
+        "additionalProperties": false
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": { "type": "string", "enum": ["error", "warning", "info"] },
+          "kind": { "type": "string" },
+          "detail": { "type": "string" }
+        },
+        "required": ["severity", "kind", "detail"],
+        "additionalProperties": false
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": { "type": "string" },
+          "kind": { "type": "string" },
+          "detail": { "type": "string" }
+        },
+        "required": ["severity", "kind", "detail"],
+        "additionalProperties": false
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "designator": { "type": "string" },
+          "pin": { "type": "string" },
+          "net": { "type": ["string", "null"] },
+          "current_role": { "type": "string" },
+          "question": { "type": "string" },
+          "needed_evidence": { "type": "string" }
+        },
+        "required": ["designator", "pin", "question"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema", "generator", "source_netlist", "mcu", "generated_at",
+    "verified_pin_count", "nc_pin_count", "pin_count", "pins", "conflicts",
+    "warnings", "open_questions"
+  ],
+  "additionalProperties": false
+}

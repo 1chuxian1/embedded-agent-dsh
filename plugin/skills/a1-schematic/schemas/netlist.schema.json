@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "embedded-agent.netlist.v1",
+  "title": "a1-schematic netlist",
+  "description": "EDA 无关的通用原理图网表：.embedded-agent/schematic/netlist.json 的完整结构。悬空引脚必须保留且 net=null。",
+  "type": "object",
+  "properties": {
+    "schema": { "type": "string", "const": "embedded-agent.netlist.v1" },
+    "generator": { "type": "string" },
+    "eda_tool": { "type": "string", "enum": ["altium", "kicad", "pdf"] },
+    "source_file": { "type": "string" },
+    "parse_status": { "type": "string", "enum": ["success", "partial", "failed"] },
+    "generated_at": { "type": "string" },
+    "statistics": {
+      "type": "object",
+      "properties": {
+        "component_count": { "type": "integer", "minimum": 0 },
+        "net_count": { "type": "integer", "minimum": 0 },
+        "pin_count": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["component_count", "net_count", "pin_count"],
+      "additionalProperties": false
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "designator": { "type": "string" },
+          "value": { "type": "string" },
+          "footprint": { "type": "string" },
+          "description": { "type": "string" },
+          "parameters": { "type": "object", "additionalProperties": { "type": "string" } },
+          "pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pin": { "type": "string" },
+                "pin_name": { "type": "string" },
+                "pin_type": { "type": "string" },
+                "net": { "type": ["string", "null"] }
+              },
+              "required": ["pin", "pin_name", "pin_type", "net"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["designator", "value", "footprint", "description", "parameters", "pins"],
+        "additionalProperties": false
+      }
+    },
+    "nets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "auto_named": { "type": "boolean" },
+          "terminals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "designator": { "type": "string" },
+                "pin": { "type": "string" },
+                "pin_name": { "type": "string" },
+                "pin_type": { "type": "string" }
+              },
+              "required": ["designator", "pin", "pin_name", "pin_type"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["name", "auto_named", "terminals"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema", "generator", "eda_tool", "source_file", "parse_status",
+    "generated_at", "statistics", "warnings", "components", "nets"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,5 @@
+{
+  "timeout_sec": 420,
+  "wait_sec": 30,
+  "operation_mode": 2
+}

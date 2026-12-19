@@ -1,0 +1,15 @@
+{
+  "cmake_exe": "cmake",
+  "toolchain_prefix": "arm-none-eabi-",
+  "toolchain_path": "",
+  "env": {
+    "STM32HAL_DIR": ""
+  },
+  "operation_mode": 1,
+  "limits": {
+    "flash_size_kb": 64,
+    "ram_size_kb": 20,
+    "max_flash_used_pct": 90,
+    "max_ram_used_pct": 85
+  }
+}

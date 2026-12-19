@@ -1,0 +1,31 @@
+{
+  "power_nets": "VCC|VDD|VBAT|VDDA|VDDIO|\\+?3V3|\\+?5V|5V0|VREF|VBUS",
+  "ground_nets": "GND|AGND|DGND|VSS",
+  "chip_pin_rules": [
+    { "role": "reset", "pattern": "NRST|RESET|RST" },
+    { "role": "clock", "pattern": "HSE|LSE|XTAL|OSC" },
+    { "role": "debug", "pattern": "SWDIO|SWCLK|JTMS|JTCK|JTDI|JTDO|TMS|TCK" },
+    { "role": "boot", "pattern": "BOOT" },
+    { "role": "wake", "pattern": "WKUP|WAKEUP" }
+  ],
+  "port_name_rules": [
+    { "role": "gpio", "pattern": "^P[A-H][0-9]{1,2}$" }
+  ],
+  "net_keywords": [
+    { "role": "can", "pattern": "CAN" },
+    { "role": "uart_rx", "pattern": "RX" },
+    { "role": "uart_tx", "pattern": "TX|UART|USART" },
+    { "role": "i2c", "pattern": "SCL|SDA|I2C" },
+    { "role": "spi", "pattern": "MOSI|MISO|SCK|CS|SPI" },
+    { "role": "usb", "pattern": "USB" },
+    { "role": "adc", "pattern": "ADC|AIN" },
+    { "role": "pwm", "pattern": "PWM|TIM" }
+  ],
+  "mutex_role_pairs": [
+    ["uart_tx", "i2c"], ["uart_tx", "spi"], ["uart_tx", "can"],
+    ["uart_rx", "i2c"], ["uart_rx", "spi"], ["uart_rx", "can"],
+    ["i2c", "spi"], ["i2c", "can"], ["spi", "can"],
+    ["i2c", "adc"], ["spi", "adc"], ["can", "adc"],
+    ["debug", "i2c"], ["debug", "spi"], ["debug", "can"]
+  ]
+}

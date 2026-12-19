@@ -1,0 +1,10 @@
+{
+  "make_exe": "",
+  "toolchain_dir": "C:/JL/pi32/bin",
+  "objdump_exe": "",
+  "jobs": 8,
+  "package_images": true,
+  "pack_firmware": true,
+  "timeout_sec": 900,
+  "operation_mode": 1
+}

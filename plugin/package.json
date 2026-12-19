@@ -1,0 +1,58 @@
+{
+  "name": "dsh-plugin-embedded-agent",
+  "version": "0.1.0",
+  "description": "embedded-agent skills for DeepSeek Harness: schematic reading, circuit checks, code generation, build, flash, debug and workflow orchestration.",
+  "license": "MIT",
+  "author": "1chuxian1",
+  "homepage": "https://github.com/1chuxian1/embedded-agent-dsh#readme",
+  "bugs": {
+    "url": "https://github.com/1chuxian1/embedded-agent-dsh/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1chuxian1/embedded-agent-dsh.git",
+    "directory": "plugin"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "embedded",
+    "stm32",
+    "esp32",
+    "skills",
+    "mcu"
+  ],
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "sync": "node scripts/sync-skills.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source": "embedded-agent",
+  "skills": [
+    "a1-schematic",
+    "a2-circuit",
+    "a3-pinmap",
+    "a4-power",
+    "a5-clock",
+    "b0-standard",
+    "b1-scaffold",
+    "b2-driver",
+    "b3-validate",
+    "c1-aw313",
+    "c1-eide",
+    "c1-gcc",
+    "c1-keil",
+    "c2-jieli-isd",
+    "c2-jlink",
+    "c2-openocd",
+    "c2-probe-rs",
+    "d1-can",
+    "d1-net",
+    "d1-serial",
+    "d2-ssh",
+    "d2-terminal",
+    "w1-workflow"
+  ]
+}

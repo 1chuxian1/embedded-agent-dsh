@@ -1,0 +1,3 @@
+- insert:
+    - id: embedded-agent
+      name: dsh-plugin-embedded-agent

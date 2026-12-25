@@ -1,0 +1,54 @@
+{
+  "name": "dsh-plugin-embedded-agent-desktop",
+  "version": "0.1.0",
+  "description": "Desktop presentation overlay for embedded-agent: product brand occupants, embedded engineering persona, and desktop defaults.",
+  "license": "MIT",
+  "author": "1chuxian1",
+  "homepage": "https://github.com/1chuxian1/embedded-agent-dsh#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1chuxian1/embedded-agent-dsh.git",
+    "directory": "overlay"
+  },
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "assets"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

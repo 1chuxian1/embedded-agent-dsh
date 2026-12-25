@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="embedded-agent Desktop">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#0f2a3f"/>
+  <rect x="30" y="30" width="68" height="68" rx="14" fill="#123a56" stroke="#3fd0c9" stroke-width="5"/>
+  <g stroke="#3fd0c9" stroke-width="5" stroke-linecap="round">
+    <path d="M44 18v8M64 18v8M84 18v8"/>
+    <path d="M44 102v8M64 102v8M84 102v8"/>
+    <path d="M18 44h8M18 64h8M18 84h8"/>
+    <path d="M102 44h8M102 64h8M102 84h8"/>
+  </g>
+  <path d="M47 55l9 9-9 9" fill="none" stroke="#f2f7fb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 74h16" fill="none" stroke="#3fd0c9" stroke-width="6" stroke-linecap="round"/>
+</svg>

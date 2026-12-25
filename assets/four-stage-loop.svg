@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="220" viewBox="0 0 680 220" role="img" aria-label="embedded-agent 四阶段闭环：A 硬件理解 → B 代码生成 → C 构建烧录 → D 调试观测，观测结果回流重跑">
+  <defs>
+    <marker id="arrow-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#0969da"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .stage-title { font-size: 14px; font-weight: 700; }
+      .stage-sub { font-size: 11px; fill: #57606a; }
+      .caption { font-size: 11.5px; fill: #57606a; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="679" height="219" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- A 硬件理解 -->
+  <rect x="24" y="44" width="132" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text class="stage-title" x="90" y="76" text-anchor="middle" fill="#1d4ed8">A · 硬件理解</text>
+  <text class="stage-sub" x="90" y="100" text-anchor="middle">原理图 → board.yaml</text>
+
+  <!-- B 代码生成 -->
+  <rect x="192" y="44" width="132" height="76" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text class="stage-title" x="258" y="76" text-anchor="middle" fill="#6d28d9">B · 代码生成</text>
+  <text class="stage-sub" x="258" y="100" text-anchor="middle">四层架构 + 驱动桩</text>
+
+  <!-- C 构建烧录 -->
+  <rect x="360" y="44" width="132" height="76" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text class="stage-title" x="426" y="76" text-anchor="middle" fill="#b45309">C · 构建烧录</text>
+  <text class="stage-sub" x="426" y="100" text-anchor="middle">编译 · 尺寸校验 · 烧录</text>
+
+  <!-- D 调试观测 -->
+  <rect x="528" y="44" width="132" height="76" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text class="stage-title" x="594" y="76" text-anchor="middle" fill="#047857">D · 调试观测</text>
+  <text class="stage-sub" x="594" y="100" text-anchor="middle">RTT · SWO · 串口</text>
+
+  <!-- 前进箭头 -->
+  <path d="M158 82 H188" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow-fwd)"/>
+  <path d="M326 82 H356" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow-fwd)"/>
+  <path d="M494 82 H524" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow-fwd)"/>
+
+  <!-- 回流箭头：D 底部 → A 底部 -->
+  <path d="M594 124 V162 Q594 176 580 176 H104 Q90 176 90 162 V128" fill="none" stroke="#0969da" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-back)"/>
+
+  <text class="caption" x="342" y="200" text-anchor="middle">观测到的问题回流到板级事实与代码，重跑下一轮 —— A → B → C → D 闭环</text>
+</svg>

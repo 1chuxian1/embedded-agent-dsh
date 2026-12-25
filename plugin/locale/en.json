@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "embedded-agent",
-    "description": "Embedded development and debugging skills: schematic reading, circuit checks, pin mapping, power and clock review, layered code generation and validation, GCC/Keil/EIDE/AW313 builds, J-Link/OpenOCD/probe-rs/Jieli flashing, and build-flash-debug-observe workflow orchestration. Author's WeChat Official Account: 石头AI工程笔记 (Stone AI Engineering Notes).",
+    "description": "Embedded development and debugging skills: schematic reading, circuit checks, pin mapping, power and clock review, layered code generation and validation, GCC/Keil/EIDE/AW313 builds, J-Link/OpenOCD/probe-rs/Jieli flashing, and build-flash-debug-observe workflow orchestration.",
     "detail": "docs/DETAIL.md"
   }
 }

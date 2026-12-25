@@ -2,6 +2,8 @@
 dist/
 *.tgz
 node_modules/
+# release 发版产物不入库（安装包/校验和/发布说明都在 GitHub Release 页）
+release/
 
 # machine-local configs (skill / project config.json; config.example.json stays tracked)
 config.json

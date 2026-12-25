@@ -1,3 +1,24 @@
+<!-- 三选一入口，与个人主页 1chuxian1/1chuxian1 保持一致 -->
+
+## 🧭 第一次来？三选一
+
+| 你是谁 | 直接去哪 |
+|:--|:--|
+| **只想用，不想折腾** | **[embedded-agent Desktop](https://github.com/1chuxian1/embedded-agent-desktop/releases/latest)** → 下载 `embedded-agent-Desktop-*-x64-Setup.exe`，双击安装即用，23 个技能已内置 |
+| **已有自己的 Agent 框架** | **[embedded-agent](https://github.com/1chuxian1/embedded-agent)** → 23 个 Skill，`npx skills add https://github.com/1chuxian1/embedded-agent -g -y` 装进 Claude Code / Codex / TRAE / Cursor |
+| **想二次开发 / 自己打包** | **[embedded-agent-dsh](https://github.com/1chuxian1/embedded-agent-dsh)**（就是这里）→ DSH 插件包（`plugin/`）与品牌/人格外观层（`overlay/`）；偏离账单 `FORK.md` 暂未公开，可提 Issue 索取 |
+
+你现在在 **embedded-agent-dsh** —— 三个仓库里的「DSH 打包形态」：技能从 `embedded-agent` 同步，桌面壳在 `embedded-agent-desktop`。
+
+<img src="./assets/four-stage-loop.svg" alt="A 硬件理解 → B 代码生成 → C 构建烧录 → D 调试观测，四阶段闭环" width="680">
+
+三个仓库是同一套东西的三种交付形态：**技能是唯一事实源**（`embedded-agent`），本仓库是 DeepSeek Harness 的打包形态，Desktop 是插件 + 桌面壳的成品安装包。
+四阶段跑通的最小示例在 `embedded-agent` 的 **[examples/demo-project](https://github.com/1chuxian1/embedded-agent/tree/main/examples/demo-project)**：一块 STM32F103C8 demo 板，从原理图到 ELF 三步复现——本文末尾的验证记录就是跑它得到的。
+
+以上全部设计思路与实际产品演示，都更新在公众号「**石头AI工程笔记**」——微信搜一搜同名公众号，或扫文末二维码。
+
+---
+
 <div align="center">
 
 简体中文 | [English](./README.en.md)
@@ -196,6 +217,7 @@ embedded-agent-dsh/
 │   ├── docs/DETAIL.md      # 插件详情页（含公众号）
 │   ├── scripts/sync-skills.mjs
 │   └── tests/provider.test.mjs
+├── overlay/                # 桌面端预置外观层（DSH bundle）：品牌槽位与部署人格
 ├── .gitignore
 └── README.md / README.en.md
 ```

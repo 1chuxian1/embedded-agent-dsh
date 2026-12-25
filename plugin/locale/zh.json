@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "embedded-agent 嵌入式开发",
-    "description": "嵌入式 AI 开发调试技能集：原理图读取、电路核验、引脚映射、电源与时钟检查、四层架构代码生成与校验、GCC/Keil/EIDE/AW313 构建、J-Link/OpenOCD/probe-rs/杰理烧录，以及 build-flash-debug-observe 流程编排。作者公众号：石头AI工程笔记。",
+    "description": "嵌入式 AI 开发调试技能集：原理图读取、电路核验、引脚映射、电源与时钟检查、四层架构代码生成与校验、GCC/Keil/EIDE/AW313 构建、J-Link/OpenOCD/probe-rs/杰理烧录，以及 build-flash-debug-observe 流程编排。",
     "detail": "docs/DETAIL.md"
   }
 }
